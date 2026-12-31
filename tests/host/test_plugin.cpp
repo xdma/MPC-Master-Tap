@@ -1,7 +1,19 @@
 // Two instances through the VST2 interface: TAP on "Out 1/2", USB OUT on a "USB Out" bus.
-#include "../../plugins/MasterTap/src/MasterTap.cpp"
+#include <atomic>
+#include <chrono>
+#include <cmath>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <functional>
+#include <mutex>
+#include <string>
 #include <thread>
+#include <vector>
+#include "../../deps/mpc-plugin-sdk/framework/mpc_plugin.h"
+#define private public                                       // to hold the helper thread off, see main()
+#include "../../plugins/MasterTap/src/MasterTap.cpp"
+#undef private
 static int fails = 0;
 #define CHECK(c) do { if (!(c)) { std::printf("FAIL %d %s\n", __LINE__, #c); ++fails; } } while (0)
 static VstIntPtr host(AEffect*, VstInt32 op, VstInt32, VstIntPtr, void*, float) { return op == audioMasterVersion ? 2400 : 0; }
@@ -39,6 +51,10 @@ static void load(AEffect* e, std::vector<char> c) { e->dispatcher(e, effSetChunk
 
 int main()
 {
+    // The helper thread would answer APPLY by itself (there is no script here), sooner or later than a check looks. Run it
+    // once, then keep it from starting: from here on the test answers.
+    close(make(128)); gHelper.members_ = 1;
+
     AEffect* tap = make(512); AEffect* out = output(512, 0);
     std::vector<float> a(128, 0.1f), b(128, 0.1f), u(128, 0.5f), v(128, 0.5f);
     auto step = [&](AEffect* t, AEffect* o, int times) {
@@ -158,6 +174,7 @@ int main()
     }
     // Master and outputs on different threads, as in the MPC, with presses in between.
     {
+        gHelper.members_ -= 1;                               // with the real helper again
         AEffect* t = make(128); AEffect* o[3] = {output(128, 0), output(128, 1), output(128, 2)};
         std::atomic<bool> stop{false};
         std::vector<std::thread> th;

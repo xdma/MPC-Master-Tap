@@ -16,6 +16,7 @@ namespace mastertap {
 
 constexpr int kSlots = 4;                                    // insert slots of one channel
 constexpr uint32_t kUid = 0x536E4D54;                        // "SnMT"
+constexpr int kVersion = 210;                                // 0.2.1.0, as in plugin.json: a test compares them
 
 // The settings an output starts with, as the MPC keeps them: an FXB bank around the SDK's state, in JUCE's base64.
 inline std::string outputState(int pair)
@@ -32,7 +33,7 @@ inline std::string outputState(int pair)
     value("pair", (float)pair, (float)pair / (float)(kPairs - 1));
     u32(c, 0);                                               // no extra state
 
-    std::string b = "CcnK"; be32(b, 0); b += "FBCh"; be32(b, 1); be32(b, kUid); be32(b, 200); be32(b, 1);
+    std::string b = "CcnK"; be32(b, 0); b += "FBCh"; be32(b, 1); be32(b, kUid); be32(b, kVersion); be32(b, 1);
     b.append(128, '\0'); be32(b, (uint32_t)c.size()); b += c;
 
     static const char* digits = ".ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+";

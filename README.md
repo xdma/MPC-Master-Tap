@@ -15,11 +15,6 @@ Out 1/2. Record the whole mix in your DAW over the one USB cable: no extra audio
 Status: **prototype**. It works on the author's MPC Live III, but it is young: expect rough edges.
 [Download](../../releases) · [Install](#install) · [What was measured](docs/REPORT.md)
 
-> **Known problem in 0.2.0: older projects.** APPLY says "Not added. Try APPLY again" when the project's USB buses are not named
-> "USB Out 1/2", "USB Out 3/4" and so on. This happens in projects made before the Live III, in some factory demos, and after a bus is
-> renamed. Projects made on the Live III are fine. A fix that supports older projects is coming soon. Until then, try
-> adding the USB copy [by hand](#use-without-the-controller-script): that does not use the bus names.
-
 ## Requirements
 
 - Akai MPC Live III, standalone mode. Tested on MPC OS 3.11 only; plugins need 3.10.1 or later.
@@ -45,7 +40,7 @@ the author has only installed Master Tap over the network.
 your computer, the SDK's `mpc_remote.py` (in this repository's `deps/mpc-plugin-sdk` submodule) copies it for you:
 
 ```bash
-python3 deps/mpc-plugin-sdk/tools/mpc_remote.py <mpc-ip> add master-tap-0.2.0-mpc.zip --drive 1
+python3 deps/mpc-plugin-sdk/tools/mpc_remote.py <mpc-ip> add master-tap-0.2.1-mpc.zip --drive 1
 ```
 
 `--drive 1` is the internal drive; `mpc_remote.py <mpc-ip> info` shows the list.
@@ -58,6 +53,9 @@ Then, on the MPC:
 3. Restart the MPC app: it looks for plugins only when it starts.
 4. Put Master Tap on Out 1/2 once. It writes its script to `MPC Documents/Devices/Master Tap/` on the internal drive. The
    MPC reads scripts only when it starts, so **restart the app once more** before the first APPLY.
+
+**Updating from 0.2.0:** replace the plugin folder and restart, open a project with Master Tap in it (or put it on Out 1/2), then
+restart once more, so that the MPC loads the new script.
 
 No system file is changed. To uninstall, delete `Shostak - VST - Master Tap` from `VST2 Plugins` and the folder
 `MPC Documents/Devices/Master Tap`, then restart the MPC app. Projects that use it lose the effect.
@@ -106,10 +104,12 @@ the master comes out of the bus it sits on, not the pair on the dial.
 - USB is one audio block behind the analog output (128 frames, 2.9 ms at 44.1 kHz).
 - While it is on, Master Tap **replaces** what is on the USB bus. Anything else routed there is not heard.
 - APPLY loads the USB bus's effect chain again with Master Tap added: the other effects on that bus restart.
+- Older projects, whose buses are called "Outputs 1/2" and so on, and renamed buses work too: without the usual name, APPLY
+  goes by the bus's place in the list of outputs. That order was checked on the Live III only.
 - One Master Tap per project controls USB. A second one set to OUT 1/2 passes audio and says so.
 - Do not send the USB pair back into the MPC's own USB input from the DAW: that is an ordinary feedback loop.
 
-Not tried yet: APPLY while a song plays, a project saved and opened with a copy added by hand, other MPC models. The full
+Not tried yet: how the sound of a song behaves at the moment of APPLY, a project saved and opened with a copy added by hand, other MPC models. The full
 list is in the [report](docs/REPORT.md).
 
 ## Build from source

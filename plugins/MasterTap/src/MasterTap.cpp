@@ -51,7 +51,7 @@ public:
     {
         mpc::PluginInfo i;
         i.name = "Master Tap"; i.vendor = "Shostak"; i.uniqueId = MPC_FOURCC('S', 'n', 'M', 'T');
-        i.version = 200; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2;
+        i.version = mastertap::kVersion; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2;
         return i;
     }
 

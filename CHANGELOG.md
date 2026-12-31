@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 (not released yet)
+## 0.2.1 (2026-12-31)
 
 - APPLY also finds the USB bus in projects whose buses have other names: projects made before the Live III, some factory demos,
   renamed buses. It goes by the bus's place in the list of outputs.

@@ -13,6 +13,7 @@ constexpr const char* kRackDir = "/run/mastertap";
 constexpr const char* kRackIn  = "/run/mastertap/in.xfx";
 constexpr const char* kRackOut = "/run/mastertap/Master Tap.xfx";   // the MPC shows this name: "Loaded Master Tap into USB Out 1/2"
 
+// (scriptVersion is the version of the MPC's scripting interface, not of this script: MPC 3.11 skips anything above 1.0.)
 constexpr const char* kScriptIni = R"INI([info]
 ; Installed by the Master Tap plugin. Needs Preferences > Enhancements > Unverified Controller Scripts.
 device=Master Tap
@@ -20,7 +21,7 @@ manufacturer=Shostak
 input=Master Tap Link
 output=Master Tap Link
 script=masterTap.lua
-scriptVersion=1.1
+scriptVersion=1.0
 )INI";
 
 constexpr const char* kScriptLua = R"LUA(-- masterTap.lua: installed by the Master Tap plugin, which rewrites it when it differs.

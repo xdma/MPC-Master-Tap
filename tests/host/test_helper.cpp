@@ -76,6 +76,10 @@ int main()
         MasterTap m; std::string c = raw.substr(160);
         CHECK(m.internalLoadState((const uint8_t*)c.data(), c.size()) && m.getInt(MasterTap::kMode) == 1 && m.getInt(MasterTap::kPair) == pair);
     }
+    { std::ifstream f("plugins/MasterTap/plugin.json"); std::stringstream j; j << f.rdbuf();             // one version everywhere
+      CHECK(j.str().find("\"" + std::to_string(kVersion / 1000) + "." + std::to_string(kVersion / 100 % 10) + "." + std::to_string(kVersion / 10 % 10) + "\"") != std::string::npos);
+      CHECK(MasterTap().info().version == kVersion); }
+    CHECK(std::string(kScriptIni).find("scriptVersion=1.0\n") != std::string::npos);                     // the MPC skips a higher one
     // The script is installed once and repaired when it differs.
     const std::string lua = dir + "/Devices/Master Tap/masterTap.lua"; std::string got;
     std::remove(lua.c_str()); CHECK(installScript(dir)); CHECK(readRack(lua, got) && got == kScriptLua); CHECK(!installScript(dir)); writeFile(lua, "old"); CHECK(installScript(dir)); CHECK(readRack(lua, got) && got == kScriptLua);

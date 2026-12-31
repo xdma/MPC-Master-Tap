@@ -1,5 +1,25 @@
 # Master Tap: engineering report
 
+## 0.2.1: projects with other bus names (2026-12-31)
+
+0.2.0 looked for the bus by its name, "USB Out 3/4", and failed where the buses are called something else: 16 buses "Outputs 1/2" to
+"Outputs 31/32" in the factory demo Electronic Horizon. Now the script takes the usual name if there is one, else the bus's
+place: the outputs come in a fixed order, three analog pairs and then the USB pairs.
+
+On the Live III, MPC OS 3.11, all 24 USB channels recorded on the Mac while the demo's song played:
+
+| Check | Result |
+|---|---|
+| Electronic Horizon, a copy on each of the 12 USB places (racks loaded by a script), one pair switched on at a time | each time only the expected pair carries signal |
+| Electronic Horizon, APPLY pressed on the screen: USB 3/4 and 23/24 | the copy is added, only that pair carries signal |
+| Electronic Horizon, "Outputs 13/14" renamed to "To Cubase", APPLY for USB 7/8 | only USB 7/8 carries signal |
+| New project, usual names, APPLY for USB 3/4; "USB Out 7/8" renamed, APPLY for USB 7/8 | added to the right bus, state ON (the project is empty: no recording) |
+| Update from 0.2.0: APPLY in the demo after the first restart, then after the second | refused, nothing changed; then works |
+
+"Bus not found. Add it by hand" was seen in host tests only: the MPC does not allow two buses with one name. The texts on the
+screen were not looked at in this round; the plugin's state was read from the saved racks. `scriptVersion` in the script's
+ini is the version of the MPC's scripting interface: with 1.1 the MPC skips the script without a word, so a test holds it at 1.0.
+
 ## 0.2.0: APPLY (2026-12-31)
 
 The sections below describe 0.1.0; the audio link (`src/link.h`) is unchanged. New: one screen on Out 1/2 with one dial
