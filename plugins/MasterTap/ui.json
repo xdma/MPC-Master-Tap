@@ -1,0 +1,10 @@
+{
+  "kit": "cyan",
+  "pages": [
+    { "name": "MASTER TAP",
+      "controls": [
+        { "param": "Status", "widget": "knob" },
+        { "param": "Mode", "widget": "knob", "overlay": "menu" }
+      ] }
+  ]
+}

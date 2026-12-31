@@ -1,0 +1,17 @@
+{
+  "name": "Master Tap",
+  "manufacturer": "Shostak",
+  "version": "0.2.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "SnMT",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/master-tap-arm32.so",
+  "file64": "VST/master-tap-arm64.so",
+  "description": "Sends the finished stereo master to any MPC USB output pair, next to the analog outputs. Put it last on Out 1/2, choose a USB pair, press APPLY.",
+  "author": "Shostak",
+  "url": "https://github.com/xdma/MPC-Master-Tap",
+  "license": "GPL-3.0-or-later"
+}

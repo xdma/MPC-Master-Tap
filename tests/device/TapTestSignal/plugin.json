@@ -1,0 +1,15 @@
+{
+  "name": "Tap Test Signal",
+  "manufacturer": "Shostak",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "SnTS",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/tap-test-signal-arm32.so",
+  "file64": "VST/tap-test-signal-arm64.so",
+  "description": "Development only: known signals for testing Master Tap. Replaces the audio of the bus it is on.",
+  "author": "Shostak"
+}

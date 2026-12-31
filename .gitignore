@@ -1,0 +1,10 @@
+# build outputs
+build/
+plugins/*/build/
+plugins/*/dist/
+tests/device/*/build/
+# local copies of the release packages; the zips are on the Releases page
+releases/
+.DS_Store
+__pycache__/
+*.local.md

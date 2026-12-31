@@ -1,0 +1,10 @@
+{
+  "kit": "cyan",
+  "pages": [
+    { "name": "SIGNAL",
+      "controls": [
+        { "param": "Unused", "widget": "knob" },
+        { "param": "Signal", "widget": "knob", "overlay": "menu" }
+      ] }
+  ]
+}
