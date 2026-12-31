@@ -133,7 +133,7 @@ public:
 
 private:
     enum Role { kNoRole, kTap, kPlay, kPass };
-    enum Line { kLineChoose, kLineApply, kLineOn, kLineStarting, kLineMissing, kLineLoop, kLineSecond, kLineAdding, kLineFull, kLineFailed, kLineNoScript, kLineScriptOff,
+    enum Line { kLineChoose, kLineApply, kLineOn, kLineStarting, kLineMissing, kLineLoop, kLineSecond, kLineAdding, kLineFull, kLineFailed, kLineNoScript, kLineScriptOff, kLineNoBus,
                 kLineOutOff, kLineOutPlaying, kLineOutNoMaster, kLineOutLoop, kNumLines };
     static constexpr const char* kLineText[kNumLines] = {   // 31 characters at most: the framework cuts the rest
         "Off. Choose a USB output",
@@ -148,6 +148,7 @@ private:
         "Not added. Try APPLY again",
         "Restart the MPC, then APPLY",
         "No script. Add USB copy by hand",
+        "Bus not found. Add it by hand",
         "Off. Choose it on Out 1/2",
         "Playing the master",
         "No master on Out 1/2",
@@ -205,7 +206,7 @@ private:
         show(kState, st);
         show(kPending, st == kPairPending || st == kPairMissing || st == kPairFull || st == kPairFailed ? 1 : 0);
         line_.store(busy_ ? kLineSecond : st != kPairFailed ? kLineOf[st] : ask == mastertap::kAskNoScript ? kLineNoScript
-                    : ask == mastertap::kAskScriptOff ? kLineScriptOff : kLineFailed, std::memory_order_relaxed);
+                    : ask == mastertap::kAskScriptOff ? kLineScriptOff : ask == mastertap::kAskNoBus ? kLineNoBus : kLineFailed, std::memory_order_relaxed);
     }
 
     // Take the choice over. If the chosen bus has no output yet, have the helper put one there first: what plays goes on

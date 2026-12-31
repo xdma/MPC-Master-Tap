@@ -14,7 +14,7 @@ constexpr uint64_t kGoneNs = 500000000ull;      // an output not called for this
 
 // What became of the wish to put an output on a pair's bus (helper.h).
 // NoScript: the script was written just now, the MPC reads it at its next start. ScriptOff: it is there and silent.
-enum Ask : uint32_t { kAskNone, kAskWaiting, kAskFull, kAskFailed, kAskNoScript, kAskScriptOff };
+enum Ask : uint32_t { kAskNone, kAskWaiting, kAskFull, kAskFailed, kAskNoScript, kAskScriptOff, kAskNoBus };
 
 struct Board
 {

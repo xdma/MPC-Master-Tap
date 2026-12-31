@@ -51,7 +51,7 @@ int main()
     uint64_t t = 1000000000; auto tick = [&](double s = 0.02) { t += (uint64_t)(s * 1e9); a.tick(b, t); }; auto hear = [&](const char* m) { a.received(m, (double)t * 1e-9); };
     b.ask[0] = kAskWaiting; tick(); CHECK(b.ask[0] == kAskScriptOff && sent.empty());                     // installed long ago, silent: scripts are off
     a.fresh = true; b.ask[0] = kAskWaiting; tick(); CHECK(b.ask[0] == kAskNoScript && sent.empty());      // installed just now: the MPC has not read it
-    hear("h"); b.ask[0] = b.ask[2] = kAskWaiting; tick(); CHECK(sent == "SA " && b.ask[0] == kAskWaiting);
+    hear("h2"); b.ask[0] = b.ask[2] = kAskWaiting; tick(); CHECK(sent == "SA " && b.ask[0] == kAskWaiting);
     hear("sC"); hear("lA"); CHECK(sent == "SA ");                                                        // not what was asked
     writeFile(a.in, rack(fx(0))); hear("sA"); CHECK(sent == "SA LA ");
     { std::string o; CHECK(readRack(a.out, o) && slotOfMine(o) == 1 && o.find(outputState(0)) != std::string::npos); }
@@ -60,6 +60,10 @@ int main()
     b.ask[1] = kAskWaiting; tick(); hear("xB"); CHECK(b.ask[1] == kAskFailed);
     b.ask[1] = kAskWaiting; tick(); std::remove(a.in.c_str()); hear("sB"); CHECK(b.ask[1] == kAskFailed);
     b.ask[1] = kAskWaiting; tick(); writeFile(a.in, rack("")); hear("sB"); hear("lB"); tick(6); CHECK(b.ask[1] == kAskFailed);   // loaded, never ran
+    b.ask[1] = kAskWaiting; tick(); hear("nB"); CHECK(b.ask[1] == kAskNoBus);
+    hear("h2"); b.ask[1] = kAskWaiting; tick(); hear("xB"); CHECK(b.ask[1] == kAskFailed);
+    hear("h"); b.ask[1] = kAskWaiting; tick(); hear("xB"); CHECK(b.ask[1] == kAskNoScript);               // 0.2.0's script still runs: a restart helps
+    hear("h2");
     b.ask[1] = kAskWaiting; tick(); tick(9); CHECK(b.ask[1] == kAskNoScript && !a.script());              // the script went
 
     // The state an output starts with is one this plugin reads: undo the base64 and the FXB header.

@@ -85,9 +85,10 @@ public:
     void received(const std::string& m, double now)
     {
         if (m.empty()) return;
-        if (m[0] == 'h') { script_ = true; return; }
+        if (m[0] == 'h') { script_ = true; old_ = m == "h"; return; }
         if (m.size() < 2 || pair_ < 0 || m[1] != digit()) return;
-        if (m[0] == 'x') { finish(kAskFailed); return; }
+        if (m[0] == 'n') { finish(kAskNoBus); return; }
+        if (m[0] == 'x') { finish(old_ ? kAskNoScript : kAskFailed); return; }       // (the new script starts with the MPC)
         if (m[0] == 's' && step_ == kSaving)
         {
             std::string rack;
@@ -130,7 +131,7 @@ private:
     void finish(uint32_t result) { board_->ask[pair_].store(result, std::memory_order_release); pair_ = -1; }
 
     Board* board_ = nullptr;
-    bool script_ = false;
+    bool script_ = false, old_ = false;                      // it answers; it is the script of 0.2.0
     int pair_ = -1;
     Step step_ = kSaving;
     double deadline_ = 0;

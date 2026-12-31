@@ -78,6 +78,7 @@ passes the bus's own audio while it is off.
 | No free insert slot on the bus | Free a slot on that USB bus or choose another pair. Nothing was changed; the pair that plays goes on |
 | Restart the MPC, then APPLY | The MPC has not loaded the script yet: restart the MPC app |
 | No script. Add USB copy by hand | The script does not answer: use the steps below, or switch Unverified Controller Scripts on and restart |
+| Bus not found. Add it by hand | The project has no output at the place of that USB pair, or two with one name: use the steps below |
 | Two masters: set one to USB OUT | Two copies are set to OUT 1/2: set the one on the USB bus to USB OUT |
 
 ## Use without the controller script
