@@ -15,6 +15,11 @@ Out 1/2. Record the whole mix in your DAW over the one USB cable: no extra audio
 Status: **prototype**. It works on the author's MPC Live III, but it is young: expect rough edges.
 [Download](../../releases) · [Install](#install) · [What was measured](docs/REPORT.md)
 
+> **Known problem in 0.2.0: older projects.** APPLY says "Not added. Try APPLY again" when the project's USB buses are not named
+> "USB Out 1/2", "USB Out 3/4" and so on. This happens in projects made before the Live III, in some factory demos, and after a bus is
+> renamed. Projects made on the Live III are fine. A fix that supports older projects is coming soon. Until then, try
+> adding the USB copy [by hand](#use-without-the-controller-script): that does not use the bus names.
+
 ## Requirements
 
 - Akai MPC Live III, standalone mode. Tested on MPC OS 3.11 only; plugins need 3.10.1 or later.
